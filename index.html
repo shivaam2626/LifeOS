@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeOS — Personal Life Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-card glass">
+    <div class="brand auth-brand"><div class="brand-mark">L</div><div><b>LifeOS</b><small>YOUR PERSONAL COMMAND CENTER</small></div></div>
+    <div class="eyebrow">CLOUD EDITION</div>
+    <h1 id="auth-heading">Welcome back.</h1>
+    <p class="auth-copy" id="auth-copy">Sign in to continue managing your day.</p>
+    <form id="auth-form">
+      <div class="field"><label>Email address</label><input id="auth-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label>Password</label><input id="auth-password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></div>
+      <div class="field" id="auth-name-wrap" hidden><label>Your name</label><input id="auth-name" type="text" autocomplete="name" placeholder="Your name"></div>
+      <button class="primary-btn auth-submit" id="auth-submit" type="submit">Sign in to LifeOS →</button>
+    </form>
+    <p class="auth-switch" id="auth-switch">New to LifeOS? <button type="button" id="auth-toggle">Create an account</button></p>
+    <p class="auth-error" id="auth-error" role="alert"></p>
+    <div class="auth-foot">Your personal data is protected by account-level database security.</div>
+  </div>
+</div>
+<div id="cloud-status" class="cloud-status"><i></i><span>Connecting to cloud…</span></div>
+<div class="app-shell">
+  <aside class="sidebar glass">
+    <div class="brand"><div class="brand-mark">L</div><div><b>LifeOS</b><small>PERSONAL COMMAND CENTER</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav id="nav">
+      <button class="nav-item active" data-page="dashboard"><span>◫</span> Dashboard</button>
+      <button class="nav-item" data-page="schedule"><span>◷</span> Daily Schedule</button>
+      <button class="nav-item" data-page="tasks"><span>✓</span> My Tasks</button>
+      <button class="nav-item" data-page="habits"><span>✳</span> Habits</button>
+      <button class="nav-item" data-page="fitness"><span>⌁</span> Fitness & Gym</button>
+      <button class="nav-item" data-page="study"><span>▤</span> Study & Coding</button>
+      <button class="nav-item" data-page="wellness"><span>♡</span> Food & Sleep</button>
+      <button class="nav-item" data-page="expenses"><span>₹</span> Expenses</button>
+      <button class="nav-item" data-page="notes"><span>▧</span> Notes</button>
+      <button class="nav-item" data-page="analytics"><span>▥</span> Analytics</button>
+    </nav>
+    <div class="sidebar-bottom glass-soft">
+      <div class="mini-orb">✦</div><b>Make today count.</b>
+      <p>Small steps, consistent progress.</p>
+      <div class="storage-status"><i></i> Saved on this device</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow" id="todayLabel">YOUR PERSONAL SPACE</div><h1 id="pageTitle">Good day, Shivam <span>✦</span></h1></div>
+      <div class="top-actions"><button class="icon-btn" id="quickAdd" title="Quick add">＋</button><div class="avatar">S</div></div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="hero glass">
+        <div><div class="eyebrow">YOUR DAILY OVERVIEW</div><h2>Own your day.<br><em>Build your future.</em></h2><p id="heroDate">Make progress, one task at a time.</p>
+        <button class="primary-btn" data-go="schedule">View today's plan <span>→</span></button></div>
+        <div class="hero-art"><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="hero-core">L<span>✦</span></div><div class="float-chip chip-one">✧ Focus</div><div class="float-chip chip-two">↗ Progress</div></div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card glass"><div class="stat-top"><span>Tasks completed</span><b class="stat-icon purple">✓</b></div><strong id="statTasks">0/0</strong><small>Today's progress</small><div class="progress"><i id="taskProgress"></i></div></div>
+        <div class="stat-card glass"><div class="stat-top"><span>Habits checked</span><b class="stat-icon cyan">✳</b></div><strong id="statHabits">0/0</strong><small>Daily habits</small><div class="progress cyan-bar"><i id="habitProgress"></i></div></div>
+        <div class="stat-card glass"><div class="stat-top"><span>Study focus</span><b class="stat-icon pink">⌁</b></div><strong id="statStudy">0 min</strong><small>Time logged today</small><div class="progress pink-bar"><i id="studyProgress"></i></div></div>
+        <div class="stat-card glass"><div class="stat-top"><span>Water intake</span><b class="stat-icon blue">◉</b></div><strong id="statWater">0 / 8</strong><small>Glasses today</small><div class="progress blue-bar"><i id="waterProgress"></i></div></div>
+      </div>
+      <div class="content-grid">
+        <div class="panel glass"><div class="panel-head"><div><div class="eyebrow">STAY ON TRACK</div><h3>Today's schedule</h3></div><button class="text-btn" data-go="schedule">View all →</button></div><div id="dashboardSchedule" class="timeline empty-state">No schedule yet. Add your first activity.</div></div>
+        <div class="panel glass"><div class="panel-head"><div><div class="eyebrow">DAILY CONSISTENCY</div><h3>Today's habits</h3></div><button class="text-btn" data-go="habits">Manage →</button></div><div id="dashboardHabits" class="habit-list empty-state">Create habits to start tracking.</div></div>
+      </div>
+      <div class="panel glass"><div class="panel-head"><div><div class="eyebrow">NEXT ACTIONS</div><h3>Tasks to focus on</h3></div><button class="text-btn" data-go="tasks">All tasks →</button></div><div id="dashboardTasks" class="task-list empty-state">You're all caught up. Add a task to get started.</div></div>
+    </section>
+
+    <section class="page" id="page-schedule"><div class="section-heading"><div><div class="eyebrow">PLAN WITH INTENTION</div><h2>Daily schedule</h2><p>Build a realistic timeline for your day.</p></div><button class="primary-btn" id="addSchedule">＋ Add activity</button></div><div class="panel glass"><div class="panel-head"><h3>Today's timeline</h3><span class="subtle" id="scheduleDate"></span></div><div id="scheduleList" class="timeline empty-state">Your day is a blank canvas. Add an activity.</div></div></section>
+
+    <section class="page" id="page-tasks"><div class="section-heading"><div><div class="eyebrow">GET THINGS DONE</div><h2>My tasks</h2><p>Capture it, prioritize it, complete it.</p></div><button class="primary-btn" id="addTask">＋ Add task</button></div><div class="filter-row"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="today">Today</button><button class="filter" data-filter="pending">Pending</button><button class="filter" data-filter="done">Completed</button></div><div class="panel glass"><div id="taskList" class="task-list empty-state">No tasks yet. Add your first task.</div></div></section>
+
+    <section class="page" id="page-habits"><div class="section-heading"><div><div class="eyebrow">CONSISTENCY OVER INTENSITY</div><h2>Habit tracker</h2><p>Show up for the small things every day.</p></div><button class="primary-btn" id="addHabit">＋ Add habit</button></div><div class="stat-grid compact"><div class="stat-card glass"><span>Active habits</span><strong id="habitCount">0</strong></div><div class="stat-card glass"><span>Completed today</span><strong id="habitDone">0</strong></div><div class="stat-card glass"><span>Daily completion</span><strong id="habitPercent">0%</strong></div></div><div class="panel glass"><div class="panel-head"><h3>Your daily habits</h3><span class="subtle">Tap a circle to check in</span></div><div id="habitList" class="habit-list empty-state">Add habits like waking up early, reading or drinking water.</div></div></section>
+
+    <section class="page" id="page-fitness"><div class="section-heading"><div><div class="eyebrow">STRONGER EVERY DAY</div><h2>Fitness & gym</h2><p>Track workouts and keep your momentum.</p></div><button class="primary-btn" id="addWorkout">＋ Log workout</button></div><div class="stat-grid compact"><div class="stat-card glass"><span>Workouts logged</span><strong id="workoutCount">0</strong></div><div class="stat-card glass"><span>Body weight</span><strong id="bodyWeight">— kg</strong></div><div class="stat-card glass"><span>Last workout</span><strong id="lastWorkout">—</strong></div></div><div class="panel glass"><div class="panel-head"><h3>Workout history</h3><span class="subtle">Your training log</span></div><div id="workoutList" class="record-list empty-state">No workouts logged yet.</div></div></section>
+
+    <section class="page" id="page-study"><div class="section-heading"><div><div class="eyebrow">LEARN. PRACTICE. REPEAT.</div><h2>Study & coding</h2><p>Track focused learning sessions.</p></div><button class="primary-btn" id="addStudy">＋ Log session</button></div><div class="stat-grid compact"><div class="stat-card glass"><span>Sessions</span><strong id="studyCount">0</strong></div><div class="stat-card glass"><span>Total focus</span><strong id="studyTotal">0 min</strong></div><div class="stat-card glass"><span>Today's focus</span><strong id="studyToday">0 min</strong></div></div><div class="panel glass"><div class="panel-head"><h3>Learning history</h3></div><div id="studyList" class="record-list empty-state">No study sessions logged yet.</div></div></section>
+
+    <section class="page" id="page-wellness"><div class="section-heading"><div><div class="eyebrow">TAKE CARE OF YOURSELF</div><h2>Food & sleep</h2><p>Simple wellness tracking for better days.</p></div></div><div class="content-grid"><div class="panel glass"><div class="panel-head"><h3>Water tracker</h3><span class="subtle">Goal: 8 glasses</span></div><div class="water-display"><strong id="waterCount">0</strong><span>/ 8 glasses</span></div><div class="water-cups" id="waterCups"></div><div class="button-row"><button class="primary-btn" id="waterPlus">＋ Add glass</button><button class="secondary-btn" id="waterMinus">− Remove</button></div></div><div class="panel glass"><div class="panel-head"><h3>Sleep log</h3><button class="text-btn" id="addSleep">＋ Add sleep</button></div><div id="sleepList" class="record-list empty-state">Log your sleep to build consistency.</div></div></div><div class="panel glass"><div class="panel-head"><h3>Meal log</h3><button class="text-btn" id="addMeal">＋ Add meal</button></div><div id="mealList" class="record-list empty-state">Add breakfast, lunch, dinner or snacks.</div></div></section>
+
+    <section class="page" id="page-expenses"><div class="section-heading"><div><div class="eyebrow">BE MINDFUL WITH MONEY</div><h2>Expense manager</h2><p>Know where your money goes.</p></div><button class="primary-btn" id="addExpense">＋ Add expense</button></div><div class="stat-grid compact"><div class="stat-card glass"><span>Total recorded</span><strong id="expenseTotal">₹0</strong></div><div class="stat-card glass"><span>This month</span><strong id="expenseMonth">₹0</strong></div></div><div class="panel glass"><div class="panel-head"><h3>Recent expenses</h3></div><div id="expenseList" class="record-list empty-state">No expenses recorded.</div></div></section>
+
+    <section class="page" id="page-notes"><div class="section-heading"><div><div class="eyebrow">THINK IT. SAVE IT.</div><h2>Notes</h2><p>Keep ideas, reminders and thoughts in one place.</p></div><button class="primary-btn" id="addNote">＋ New note</button></div><div id="notesGrid" class="notes-grid empty-state">Your notes will appear here.</div></section>
+
+    <section class="page" id="page-analytics"><div class="section-heading"><div><div class="eyebrow">REFLECT & IMPROVE</div><h2>Analytics</h2><p>A simple snapshot of your consistency.</p></div></div><div class="stat-grid compact"><div class="stat-card glass"><span>Tasks completed</span><strong id="analyticsTasks">0</strong></div><div class="stat-card glass"><span>Habits created</span><strong id="analyticsHabits">0</strong></div><div class="stat-card glass"><span>Workouts logged</span><strong id="analyticsWorkouts">0</strong></div><div class="stat-card glass"><span>Study minutes</span><strong id="analyticsStudy">0</strong></div></div><div class="panel glass"><div class="panel-head"><h3>Last 7 days · task completion</h3></div><div id="weeklyChart" class="bar-chart"></div></div><div class="panel glass"><div class="panel-head"><h3>Your LifeOS data</h3></div><p class="muted">Your information is saved locally in this browser. It is not uploaded to a server.</p><div class="button-row"><button class="secondary-btn" id="exportData">↓ Export backup</button><label class="secondary-btn file-label">↑ Import backup<input type="file" id="importData" accept="application/json"></label><button class="danger-btn" id="clearData">Reset all data</button></div></div></section>
+    <footer>LifeOS <span>•</span> Your life, organized. <span class="footer-right">Local-first · Private by design</span></footer>
+  </main>
+</div>
+
+<dialog id="modal" class="modal glass"><form id="modalForm" method="dialog"><div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">QUICK ENTRY</div><h3 id="modalTitle">Add item</h3></div><button type="button" class="close-btn" id="closeModal">×</button></div><div id="modalFields" class="modal-fields"></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn">Save entry</button></div></form></dialog>
+<div class="toast" id="toast">Saved successfully</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
